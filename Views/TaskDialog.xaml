@@ -1,0 +1,63 @@
+<Window x:Class="CybersecurityChatbot.TaskDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Add Cybersecurity Task" Height="350" Width="450"
+        Background="#1a1a2e" WindowStartupLocation="CenterOwner">
+
+    <Window.Resources>
+        <Style x:Key="CyberButton" TargetType="Button">
+            <Setter Property="Background" Value="#0f3460"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#e94560"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="📝 Add New Task" FontSize="18" FontWeight="Bold" 
+                   Foreground="#00d9ff" Margin="0,0,0,20"/>
+
+        <TextBlock Grid.Row="1" Text="Task Title:" Foreground="White" Margin="0,0,0,5"/>
+        <TextBox x:Name="TaskTitleBox" Grid.Row="1" Background="#16213e" Foreground="White" 
+                 BorderBrush="#e94560" Padding="10" Margin="0,20,0,10"/>
+
+        <TextBlock Grid.Row="2" Text="Description:" Foreground="White" Margin="0,0,0,5"/>
+        <TextBox x:Name="TaskDescriptionBox" Grid.Row="2" Background="#16213e" Foreground="White" 
+                 BorderBrush="#e94560" Padding="10" Height="60" TextWrapping="Wrap"
+                 Margin="0,20,0,10"/>
+
+        <TextBlock Grid.Row="3" Text="Reminder (days from now, 0 for none):" Foreground="White" Margin="0,10,0,5"/>
+        <Slider x:Name="ReminderSlider" Grid.Row="3" Minimum="0" Maximum="30" Value="0" 
+                TickFrequency="1" IsSnapToTickEnabled="True" Foreground="#00d9ff" Margin="0,20,0,5"/>
+        <TextBlock x:Name="ReminderValueText" Grid.Row="3" Text="0 days" Foreground="#00d9ff" 
+                   HorizontalAlignment="Center" Margin="0,45,0,0"/>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+            <Button Content="Add Task" Style="{StaticResource CyberButton}" Click="AddButton_Click" Width="100" Margin="0,0,10,0"/>
+            <Button Content="Cancel" Style="{StaticResource CyberButton}" Click="CancelButton_Click" Width="100"/>
+        </StackPanel>
+    </Grid>
+</Window>
